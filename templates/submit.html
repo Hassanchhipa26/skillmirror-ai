@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Your Code - SkillMirror AI</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-light bg-white border-bottom">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="/">
+                🎯 SkillMirror AI
+            </a>
+            <a href="{{ url_for('task') }}" class="btn btn-outline-primary btn-sm">← Back to Task</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Page Header -->
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold">Submit Your Code & Reflection</h2>
+                    <p class="text-muted">Share your solution and thinking process with AI Mentor</p>
+                </div>
+
+                <!-- Error Message -->
+                {% if error %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <strong>❌ Error:</strong> {{ error }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endif %}
+
+                <!-- Submission Form -->
+                <form method="POST" action="{{ url_for('submit') }}">
+                    <!-- Code Input Section -->
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">💻 Your Code</h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <p class="text-muted mb-3">
+                                Paste your complete working code here. Any programming language is fine.
+                            </p>
+                            
+                            <textarea 
+                                name="student_code" 
+                                id="student_code" 
+                                class="form-control font-monospace" 
+                                rows="15" 
+                                placeholder="# Paste your code here
+# Example (Python):
+# for i in range(1, 6):
+#     for j in range(1, i+1):
+#         print(j, end=' ')
+#     print()"
+                                required
+                            ></textarea>
+                            
+                            <div class="form-text mt-2">
+                                ✅ Make sure your code runs without errors<br>
+                                ✅ Include comments if needed to explain your logic
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reflection Input Section -->
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">💭 Your Reflection</h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <p class="text-muted mb-3">
+                                This is the most important part! Share your thinking process honestly.
+                            </p>
+                            
+                            <label class="form-label fw-bold">Reflection Questions (Answer in your own words):</label>
+                            <ul class="text-muted small mb-3">
+                                <li>How did you think about solving this problem?</li>
+                                <li>What was your approach? Did you break it into steps?</li>
+                                <li>Where did you struggle or get confused?</li>
+                                <li>What did you learn from this task?</li>
+                                <li>How confident do you feel about your solution?</li>
+                            </ul>
+                            
+                            <textarea 
+                                name="reflection" 
+                                id="reflection" 
+                                class="form-control" 
+                                rows="10" 
+                                placeholder="Example reflection:
+
+At first, I didn't understand how nested loops work. I tried to solve it with just one loop but couldn't get the pattern right. Then I realized that the outer loop controls how many rows to print, and the inner loop prints the numbers in each row.
+
+I struggled with understanding how to make each row print more numbers than the previous one. After some trial and error, I figured out that if the outer loop variable is 'i', then the inner loop should run from 1 to i+1.
+
+I feel more confident about loops now, but I still need to practice more complex patterns. This helped me understand the concept of nested iteration better."
+                                required
+                            ></textarea>
+                            
+                            <div class="form-text mt-2">
+                                💡 Be honest about your struggles — AI learns more from your thinking process!<br>
+                                💡 Minimum 30 characters required
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Important Reminder -->
+                    <div class="alert alert-warning border-0 mb-4" role="alert">
+                        <h6 class="alert-heading fw-bold">⚠️ Before Submitting:</h6>
+                        <ul class="mb-0 small">
+                            <li>Did you write this code <strong>yourself</strong> without AI help?</li>
+                            <li>Does your code actually <strong>work</strong>?</li>
+                            <li>Did you write a <strong>detailed reflection</strong> (not just 1-2 lines)?</li>
+                            <li>Are you being <strong>honest</strong> about where you struggled?</li>
+                        </ul>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            🚀 Submit & Get AI Feedback
+                        </button>
+                        <a href="{{ url_for('task') }}" class="btn btn-outline-secondary">
+                            ← Go Back to Task
+                        </a>
+                    </div>
+                </form>
+
+                <!-- What AI Will Analyze -->
+                <div class="card shadow-sm border-0 mt-4">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3">🤖 What AI Will Analyze:</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex">
+                                    <div class="text-primary me-3 fs-4">📊</div>
+                                    <div>
+                                        <strong>Your Logic & Approach</strong>
+                                        <p class="small text-muted mb-0">How you thought about the problem</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex">
+                                    <div class="text-primary me-3 fs-4">💪</div>
+                                    <div>
+                                        <strong>Strengths & Weaknesses</strong>
+                                        <p class="small text-muted mb-0">What you're good at and areas to improve</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex">
+                                    <div class="text-primary me-3 fs-4">🌍</div>
+                                    <div>
+                                        <strong>Real-World Usage</strong>
+                                        <p class="small text-muted mb-0">Where these concepts are used professionally</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex">
+                                    <div class="text-primary me-3 fs-4">🎯</div>
+                                    <div>
+                                        <strong>Career Direction</strong>
+                                        <p class="small text-muted mb-0">Soft hints about suitable tech roles</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-light py-4 mt-5">
+        <div class="container text-center text-muted">
+            <p class="mb-0">
+                Built for <strong>Microsoft Imagine Cup 2025</strong>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Character Counter (Optional) -->
+    <script>
+        // Show character count for reflection
+        const reflectionTextarea = document.getElementById('reflection');
+        const codeTextarea = document.getElementById('student_code');
+        
+        if (reflectionTextarea) {
+            reflectionTextarea.addEventListener('input', function() {
+                const length = this.value.length;
+                const formText = this.nextElementSibling;
+                if (length < 30) {
+                    formText.innerHTML = `💡 Be honest about your struggles — AI learns more from your thinking process!<br>
+                                          💡 <span class="text-danger">${length}/30 characters (minimum required)</span>`;
+                } else {
+                    formText.innerHTML = `💡 Be honest about your struggles — AI learns more from your thinking process!<br>
+                                          💡 <span class="text-success">${length} characters ✓</span>`;
+                }
+            });
+        }
+        
+        if (codeTextarea) {
+            codeTextarea.addEventListener('input', function() {
+                const length = this.value.length;
+                const formText = this.nextElementSibling;
+                if (length < 20) {
+                    formText.innerHTML = `✅ Make sure your code runs without errors<br>
+                                          <span class="text-danger">${length}/20 characters (seems too short)</span>`;
+                } else {
+                    formText.innerHTML = `✅ Make sure your code runs without errors<br>
+                                          ✅ <span class="text-success">${length} characters ✓</span>`;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
